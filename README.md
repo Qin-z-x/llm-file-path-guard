@@ -120,6 +120,12 @@ directory scan and both expected outcomes of the `--fail-on high` gate.
 不是污点分析也不是沙箱；不声称发现新漏洞或新 CVE（路径穿越 CWE-22、zip-slip CWE-409
 均为公开已知问题）。真正的控制是运行时路径归一化 + 固定根目录包含校验 + 沙箱。
 
+## 视频演示
+
+B站合辑（本项目片段从 03:17 开始）：https://www.bilibili.com/video/BV1jH1pz4ED7?t=197
+
+该项目的 60 秒独立速报本次未成功投稿，合辑中含本项目完整演示；视频使用本仓库自带的合成/无害样例与真实命令输出。
+
 ## License
 
 MIT -- see [LICENSE](LICENSE). Prior art acknowledged: CWE-22 (path traversal),
