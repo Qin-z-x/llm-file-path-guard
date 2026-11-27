@@ -130,3 +130,10 @@ B站合辑（本项目片段从 03:17 开始）：https://www.bilibili.com/video
 
 MIT -- see [LICENSE](LICENSE). Prior art acknowledged: CWE-22 (path traversal),
 CWE-409 (zip-slip), and public research on LLM-generated code security.
+
+## 系列：LLM 安全防护工具
+
+本项目是「LLM 安全 7 件套」之一：[llm-markdown-xss-guard](https://github.com/Qin-Z-x/llm-markdown-xss-guard)（模型输出 XSS 净化）、[tool-call-arg-guard](https://github.com/Qin-Z-x/tool-call-arg-guard)（工具调用参数注入校验）、[model-pii-redactor](https://github.com/Qin-Z-x/model-pii-redactor)（模型输出 PII/密钥脱敏）、[rag-poison-guard](https://github.com/Qin-Z-x/rag-poison-guard)（RAG 语料投毒扫描）、[llm-sql-injection-guard](https://github.com/Qin-Z-x/llm-sql-injection-guard)（模型生成 SQL 注入 lint）、[ai-agent-permission-guard](https://github.com/Qin-Z-x/ai-agent-permission-guard)（Agent 工具权限审计）
+
+- GitHub 主页（全部 14 个项目）：https://github.com/Qin-Z-x
+- B站演示合集（7 工具 4 分钟）：https://www.bilibili.com/video/BV1jH1pz4ED7
