@@ -1,0 +1,12 @@
+$ python -m filepath_guard scan examples
+filepath-guard 0.1.0  scan  2 file(s)
+file 1/2  examples/safe_code.py                                findings=0
+file 2/2  examples/vulnerable_code.py                          findings=6
+  HIGH   PATH-USER-INPUT-UNSAFE     line 9    col 5    user/model-controlled value joined into a filesystem path without a containment check
+  HIGH   PATH-SENSITIVE-PATH        line 14   col 18   file operation targets a sensitive/credential path: '/etc/passwd'
+  HIGH   PATH-TRAVERSAL             line 18   col 16   traversal sequence in a file-operation path: '../../public/reports/'
+  HIGH   PATH-ZIP-SLIP              line 24   col 9    archive extraction without member validation (zip-slip risk)
+  HIGH   PATH-DESTRUCTIVE-ROOT      line 28   col 20   destructive operation on a filesystem root/wildcard: '/'
+  HIGH   PATH-SENSITIVE-PATH        line 29   col 16   file operation targets a sensitive/credential path: 'C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts'
+summary: 2 file(s), 6 finding(s): 6 high, 0 medium, 0 low
+[exit code: 0]

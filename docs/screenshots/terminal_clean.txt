@@ -1,0 +1,6 @@
+$ python -m filepath_guard scan examples/safe_code.py --fail-on low
+filepath-guard 0.1.0  scan  1 file(s)
+file 1/1  examples/safe_code.py                                findings=0
+summary: 1 file(s), 0 finding(s): 0 high, 0 medium, 0 low
+PASS: no finding at or above severity 'low'
+[exit code: 0]

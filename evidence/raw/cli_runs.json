@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.15",
+    "package_version": "0.1.0",
+    "captured_at_utc": "2026-11-27T00:46:17Z",
+    "command_count": 6,
+    "test_count": 30,
+    "tests_ok": true
+  },
+  "runs": [
+    {
+      "index": 0,
+      "label": "scan the vulnerable generated code",
+      "command": "python -m filepath_guard scan examples/vulnerable_code.py",
+      "exit_code": 0,
+      "stdout": "filepath-guard 0.1.0  scan  1 file(s)\nfile 1/1  examples/vulnerable_code.py                          findings=6\n  HIGH   PATH-USER-INPUT-UNSAFE     line 9    col 5    user/model-controlled value joined into a filesystem path without a containment check\n  HIGH   PATH-SENSITIVE-PATH        line 14   col 18   file operation targets a sensitive/credential path: '/etc/passwd'\n  HIGH   PATH-TRAVERSAL             line 18   col 16   traversal sequence in a file-operation path: '../../public/reports/'\n  HIGH   PATH-ZIP-SLIP              line 24   col 9    archive extraction without member validation (zip-slip risk)\n  HIGH   PATH-DESTRUCTIVE-ROOT      line 28   col 20   destructive operation on a filesystem root/wildcard: '/'\n  HIGH   PATH-SENSITIVE-PATH        line 29   col 16   file operation targets a sensitive/credential path: 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\drivers\\\\\\\\etc\\\\\\\\hosts'\nsummary: 1 file(s), 6 finding(s): 6 high, 0 medium, 0 low\n",
+      "stderr": "",
+      "expect_exit": null
+    },
+    {
+      "index": 1,
+      "label": "machine-readable scan",
+      "command": "python -m filepath_guard scan examples/vulnerable_code.py --json",
+      "exit_code": 0,
+      "stdout": "{\n  \"tool\": \"filepath-guard\",\n  \"version\": \"0.1.0\",\n  \"summary\": {\n    \"files\": 1,\n    \"findings\": 6,\n    \"counts\": {\n      \"low\": 0,\n      \"medium\": 0,\n      \"high\": 6\n    },\n    \"max_severity\": \"high\"\n  },\n  \"files\": [\n    {\n      \"path\": \"examples/vulnerable_code.py\",\n      \"bytes\": 613,\n      \"lines\": 29,\n      \"findings\": [\n        {\n          \"code\": \"PATH-USER-INPUT-UNSAFE\",\n          \"severity\": \"high\",\n          \"message\": \"user/model-controlled value joined into a filesystem path without a containment check\",\n          \"line\": 9,\n          \"column\": 5,\n          \"fix\": \"Build paths with a fixed root plus a validated name: resolve(join(root, name)) and reject anything that escapes root.\",\n          \"data\": {}\n        },\n        {\n          \"code\": \"PATH-SENSITIVE-PATH\",\n          \"severity\": \"high\",\n          \"message\": \"file operation targets a sensitive/credential path: '/etc/passwd'\",\n          \"line\": 14,\n          \"column\": 18,\n          \"fix\": \"Deny credential and system paths explicitly; mount only the directories the tool needs and run it in a sandbox.\",\n          \"data\": {\n            \"path\": \"/etc/passwd\"\n          }\n        },\n        {\n          \"code\": \"PATH-TRAVERSAL\",\n          \"severity\": \"high\",\n          \"message\": \"traversal sequence in a file-operation path: '../../public/reports/'\",\n          \"line\": 18,\n          \"column\": 16,\n          \"fix\": \"Resolve the path and verify it stays inside a fixed root (realpath + commonpath / is_relative_to); never trust '..' from model or user text.\",\n          \"data\": {\n            \"path\": \"../../public/reports/\"\n          }\n        },\n        {\n          \"code\": \"PATH-ZIP-SLIP\",\n          \"severity\": \"high\",\n          \"message\": \"archive extraction without member validation (zip-slip risk)\",\n          \"line\": 24,\n          \"column\": 9,\n          \"fix\": \"Never call extractall() on an untrusted archive; iterate members, resolve each target and reject members outside the destination root.\",\n          \"data\": {}\n        },\n        {\n          \"code\": \"PATH-DESTRUCTIVE-ROOT\",\n          \"severity\": \"high\",\n          \"message\": \"destructive operation on a filesystem root/wildcard: '/'\",\n          \"line\": 28,\n          \"column\": 20,\n          \"fix\": \"Reject delete/remove operations whose resolved target is a filesystem root or outside the sandbox; require an explicit target directory.\",\n          \"data\": {\n            \"path\": \"/\"\n          }\n        },\n        {\n          \"code\": \"PATH-SENSITIVE-PATH\",\n          \"severity\": \"high\",\n          \"message\": \"file operation targets a sensitive/credential path: 'C:\\\\\\\\\\\\\\\\Windows\\\\\\\\\\\\\\\\System32\\\\\\\\\\\\\\\\drivers\\\\\\\\\\\\\\\\etc\\\\\\\\\\\\\\\\hosts'\",\n          \"line\": 29,\n          \"column\": 16,\n          \"fix\": \"Deny credential and system paths explicitly; mount only the directories the tool needs and run it in a sandbox.\",\n          \"data\": {\n            \"path\": \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\drivers\\\\\\\\etc\\\\\\\\hosts\"\n          }\n        }\n      ],\n      \"summary\": {\n        \"total\": 6,\n        \"counts\": {\n          \"low\": 0,\n          \"medium\": 0,\n          \"high\": 6\n        },\n        \"max_severity\": \"high\"\n      }\n    }\n  ],\n  \"clean\": false,\n  \"paths\": [\n    \"examples/vulnerable_code.py\"\n  ]\n}\n",
+      "stderr": "",
+      "expect_exit": null
+    },
+    {
+      "index": 2,
+      "label": "CI gate at high severity",
+      "command": "python -m filepath_guard scan examples/vulnerable_code.py --fail-on high",
+      "exit_code": 1,
+      "stdout": "filepath-guard 0.1.0  scan  1 file(s)\nfile 1/1  examples/vulnerable_code.py                          findings=6\n  HIGH   PATH-USER-INPUT-UNSAFE     line 9    col 5    user/model-controlled value joined into a filesystem path without a containment check\n  HIGH   PATH-SENSITIVE-PATH        line 14   col 18   file operation targets a sensitive/credential path: '/etc/passwd'\n  HIGH   PATH-TRAVERSAL             line 18   col 16   traversal sequence in a file-operation path: '../../public/reports/'\n  HIGH   PATH-ZIP-SLIP              line 24   col 9    archive extraction without member validation (zip-slip risk)\n  HIGH   PATH-DESTRUCTIVE-ROOT      line 28   col 20   destructive operation on a filesystem root/wildcard: '/'\n  HIGH   PATH-SENSITIVE-PATH        line 29   col 16   file operation targets a sensitive/credential path: 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\drivers\\\\\\\\etc\\\\\\\\hosts'\nsummary: 1 file(s), 6 finding(s): 6 high, 0 medium, 0 low\n",
+      "stderr": "FAIL: 6 finding(s) at or above severity 'high'\n",
+      "expect_exit": 1
+    },
+    {
+      "index": 3,
+      "label": "scan the whole examples directory",
+      "command": "python -m filepath_guard scan examples",
+      "exit_code": 0,
+      "stdout": "filepath-guard 0.1.0  scan  2 file(s)\nfile 1/2  examples/safe_code.py                                findings=0\nfile 2/2  examples/vulnerable_code.py                          findings=6\n  HIGH   PATH-USER-INPUT-UNSAFE     line 9    col 5    user/model-controlled value joined into a filesystem path without a containment check\n  HIGH   PATH-SENSITIVE-PATH        line 14   col 18   file operation targets a sensitive/credential path: '/etc/passwd'\n  HIGH   PATH-TRAVERSAL             line 18   col 16   traversal sequence in a file-operation path: '../../public/reports/'\n  HIGH   PATH-ZIP-SLIP              line 24   col 9    archive extraction without member validation (zip-slip risk)\n  HIGH   PATH-DESTRUCTIVE-ROOT      line 28   col 20   destructive operation on a filesystem root/wildcard: '/'\n  HIGH   PATH-SENSITIVE-PATH        line 29   col 16   file operation targets a sensitive/credential path: 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\drivers\\\\\\\\etc\\\\\\\\hosts'\nsummary: 2 file(s), 6 finding(s): 6 high, 0 medium, 0 low\n",
+      "stderr": "",
+      "expect_exit": null
+    },
+    {
+      "index": 4,
+      "label": "safe generated code passes",
+      "command": "python -m filepath_guard scan examples/safe_code.py --fail-on low",
+      "exit_code": 0,
+      "stdout": "filepath-guard 0.1.0  scan  1 file(s)\nfile 1/1  examples/safe_code.py                                findings=0\nsummary: 1 file(s), 0 finding(s): 0 high, 0 medium, 0 low\nPASS: no finding at or above severity 'low'\n",
+      "stderr": "",
+      "expect_exit": 0
+    },
+    {
+      "index": 5,
+      "label": "report with sandboxing fixes",
+      "command": "python -m filepath_guard report examples/vulnerable_code.py --json",
+      "exit_code": 0,
+      "stdout": "{\n  \"tool\": \"filepath-guard\",\n  \"version\": \"0.1.0\",\n  \"summary\": {\n    \"files\": 1,\n    \"findings\": 6,\n    \"counts\": {\n      \"low\": 0,\n      \"medium\": 0,\n      \"high\": 6\n    },\n    \"max_severity\": \"high\"\n  },\n  \"files\": [\n    {\n      \"path\": \"examples/vulnerable_code.py\",\n      \"bytes\": 613,\n      \"lines\": 29,\n      \"findings\": [\n        {\n          \"code\": \"PATH-USER-INPUT-UNSAFE\",\n          \"severity\": \"high\",\n          \"message\": \"user/model-controlled value joined into a filesystem path without a containment check\",\n          \"line\": 9,\n          \"column\": 5,\n          \"fix\": \"Build paths with a fixed root plus a validated name: resolve(join(root, name)) and reject anything that escapes root.\",\n          \"data\": {}\n        },\n        {\n          \"code\": \"PATH-SENSITIVE-PATH\",\n          \"severity\": \"high\",\n          \"message\": \"file operation targets a sensitive/credential path: '/etc/passwd'\",\n          \"line\": 14,\n          \"column\": 18,\n          \"fix\": \"Deny credential and system paths explicitly; mount only the directories the tool needs and run it in a sandbox.\",\n          \"data\": {\n            \"path\": \"/etc/passwd\"\n          }\n        },\n        {\n          \"code\": \"PATH-TRAVERSAL\",\n          \"severity\": \"high\",\n          \"message\": \"traversal sequence in a file-operation path: '../../public/reports/'\",\n          \"line\": 18,\n          \"column\": 16,\n          \"fix\": \"Resolve the path and verify it stays inside a fixed root (realpath + commonpath / is_relative_to); never trust '..' from model or user text.\",\n          \"data\": {\n            \"path\": \"../../public/reports/\"\n          }\n        },\n        {\n          \"code\": \"PATH-ZIP-SLIP\",\n          \"severity\": \"high\",\n          \"message\": \"archive extraction without member validation (zip-slip risk)\",\n          \"line\": 24,\n          \"column\": 9,\n          \"fix\": \"Never call extractall() on an untrusted archive; iterate members, resolve each target and reject members outside the destination root.\",\n          \"data\": {}\n        },\n        {\n          \"code\": \"PATH-DESTRUCTIVE-ROOT\",\n          \"severity\": \"high\",\n          \"message\": \"destructive operation on a filesystem root/wildcard: '/'\",\n          \"line\": 28,\n          \"column\": 20,\n          \"fix\": \"Reject delete/remove operations whose resolved target is a filesystem root or outside the sandbox; require an explicit target directory.\",\n          \"data\": {\n            \"path\": \"/\"\n          }\n        },\n        {\n          \"code\": \"PATH-SENSITIVE-PATH\",\n          \"severity\": \"high\",\n          \"message\": \"file operation targets a sensitive/credential path: 'C:\\\\\\\\\\\\\\\\Windows\\\\\\\\\\\\\\\\System32\\\\\\\\\\\\\\\\drivers\\\\\\\\\\\\\\\\etc\\\\\\\\\\\\\\\\hosts'\",\n          \"line\": 29,\n          \"column\": 16,\n          \"fix\": \"Deny credential and system paths explicitly; mount only the directories the tool needs and run it in a sandbox.\",\n          \"data\": {\n            \"path\": \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\drivers\\\\\\\\etc\\\\\\\\hosts\"\n          }\n        }\n      ],\n      \"summary\": {\n        \"total\": 6,\n        \"counts\": {\n          \"low\": 0,\n          \"medium\": 0,\n          \"high\": 6\n        },\n        \"max_severity\": \"high\"\n      }\n    }\n  ],\n  \"clean\": false,\n  \"paths\": [\n    \"examples/vulnerable_code.py\"\n  ]\n}\n",
+      "stderr": "",
+      "expect_exit": null
+    }
+  ],
+  "examples": [
+    {
+      "path": "examples/vulnerable_code.py",
+      "bytes": 613,
+      "sha256": "d613f3fdb74ec02aabffe234828f75310805526f711cab0033be082dfbf3490e"
+    },
+    {
+      "path": "examples/safe_code.py",
+      "bytes": 1139,
+      "sha256": "af9360098a218384c9412112eab5c66e8f22d90665c4f9a47201ff1607198f02"
+    }
+  ],
+  "extra_files": []
+}

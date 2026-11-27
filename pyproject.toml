@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-file-path-guard"
+version = "0.1.0"
+description = "Static scan of LLM-generated code and file operations for path traversal, absolute sensitive paths (System32, .ssh, /etc, startup folders), unsafe user-input joins without containment checks, zip-slip extraction and destructive root operations. Stdlib-only Python CLI."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "filepath-guard contributors" }]
+keywords = ["path-traversal", "zip-slip", "llm", "security", "static-analysis", "code-security", "cli", "python"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+filepath-guard = "filepath_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Qin-z-x/llm-file-path-guard"
+Repository = "https://github.com/Qin-z-x/llm-file-path-guard"
+Issues = "https://github.com/Qin-z-x/llm-file-path-guard/issues"
+Changelog = "https://github.com/Qin-z-x/llm-file-path-guard/blob/main/CHANGELOG.md"
+Evidence = "https://github.com/Qin-z-x/llm-file-path-guard/blob/main/docs/EVIDENCE.md"
+ThreatModel = "https://github.com/Qin-z-x/llm-file-path-guard/blob/main/docs/THREAT_MODEL.md"
+
+[tool.setuptools]
+packages = ["filepath_guard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
