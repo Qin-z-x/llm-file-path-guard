@@ -36,16 +36,19 @@ jobs:
       - name: Unit tests (unittest, no third-party dependencies)
         run: python -m unittest discover -s tests -t .
 
-      - name: CLI smoke test: vulnerable generated code is flagged
-        run: python -m filepath_guard scan examples/vulnerable_code.py --json > scan.json && python -c "import json; d=json.load(open('scan.json', encoding='utf-8')); assert d['summary']['counts']['high'] >= 4, d['summary']; print('findings:', d['summary'])"
+      - name: "CLI smoke test: vulnerable generated code is flagged"
+        run: |
+          python -m filepath_guard scan examples/vulnerable_code.py --json > scan.json && python -c "import json; d=json.load(open('scan.json', encoding='utf-8')); assert d['summary']['counts']['high'] >= 4, d['summary']; print('findings:', d['summary'])"
 
-      - name: Safe code passes the strictest gate
-        run: python -m filepath_guard scan examples/safe_code.py --fail-on low
+      - name: "Safe code passes the strictest gate"
+        run: |
+          python -m filepath_guard scan examples/safe_code.py --fail-on low
 
-      - name: Directory scan works
-        run: python -m filepath_guard scan examples --json > scan.json && python -c "import json; d=json.load(open('scan.json', encoding='utf-8')); assert d['summary']['files'] == 2, d['summary']; print('files:', d['summary']['files'])"
+      - name: "Directory scan works"
+        run: |
+          python -m filepath_guard scan examples --json > scan.json && python -c "import json; d=json.load(open('scan.json', encoding='utf-8')); assert d['summary']['files'] == 2, d['summary']; print('files:', d['summary']['files'])"
 
-      - name: CI gate catches the vulnerable code (expected exit code 1)
+      - name: "CI gate catches the vulnerable code (expected exit code 1)"
         run: |
           set +e
           python -m filepath_guard scan examples/vulnerable_code.py --fail-on high
